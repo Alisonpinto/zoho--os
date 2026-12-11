@@ -41,3 +41,13 @@ libpam-systemd
 polkitd
 pkexec
 sddm-theme-breeze
+
+# Calamares Installer & Disk/Bootloader Utilities
+calamares
+dosfstools
+e2fsprogs
+btrfs-progs
+parted
+rsync
+squashfs-tools
+os-prober
