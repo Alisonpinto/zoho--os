@@ -1,0 +1,7 @@
+# Ignore large ISO artifacts and ephemeral container build workspaces
+iso/base/*.tar.gz
+iso/base/*.iso
+iso/base/SHA256SUMS*
+iso/work/
+iso/builds/*.iso
+*.log

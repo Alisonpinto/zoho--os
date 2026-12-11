@@ -1,0 +1,43 @@
+# Core boot, kernel & live ISO support
+linux-generic
+systemd-sysv
+live-boot
+casper
+initramfs-tools
+grub-pc-bin
+grub-efi-amd64-bin
+efibootmgr
+sudo
+locales
+ca-certificates
+curl
+bash-completion
+
+# Networking & Audio
+network-manager
+wpasupplicant
+pipewire
+pipewire-pulse
+wireplumber
+bluez
+
+# KDE Plasma + Wayland Display Stack
+sddm
+kde-plasma-desktop
+plasma-workspace
+plasma-session-wayland
+kwin-wayland
+xdg-desktop-portal-kde
+konsole
+dolphin
+kate
+plasma-nm
+plasma-pa
+kde-config-sddm
+
+# Session authentication, DBus & SDDM Breeze theme
+dbus-user-session
+libpam-systemd
+polkitd
+pkexec
+sddm-theme-breeze
