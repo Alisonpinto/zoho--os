@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Alison Pinto"
+            }
+        ],
+        "EnabledByDefault": true,
+        "Id": "Zoho-Building-Center",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Zoho Campus (Center)"
+    }
+}

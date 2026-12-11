@@ -10,13 +10,16 @@ if [[ ! -f "${BASE_TAR}" ]]; then
     exit 1
 fi
 
-echo "==> [1/7] Preparing clean rootfs at ${ROOTFS}..."
+echo "==> [1/8] Preparing clean rootfs at ${ROOTFS}..."
 rm -rf "${ROOTFS}"
 mkdir -p "${ROOTFS}"
 tar -xzf "${BASE_TAR}" -C "${ROOTFS}"
 
-echo "==> [2/7] Configuring DNS and enabling universe/multiverse in ubuntu.sources..."
+echo "==> [2/8] Configuring DNS, APT pins (no Firefox/Snap) & ubuntu.sources..."
 cp /etc/resolv.conf "${ROOTFS}/etc/resolv.conf"
+mkdir -p "${ROOTFS}/etc/apt/preferences.d"
+cp "${WORKSPACE}/packages/configurations/apt/99-no-firefox-no-snap" "${ROOTFS}/etc/apt/preferences.d/99-no-firefox-no-snap"
+
 if [[ -f "${ROOTFS}/etc/apt/sources.list.d/ubuntu.sources" ]]; then
     sed -i 's/^Components: main restricted$/Components: main restricted universe multiverse/' "${ROOTFS}/etc/apt/sources.list.d/ubuntu.sources"
 else
@@ -27,7 +30,7 @@ deb http://security.ubuntu.com/ubuntu resolute-security main restricted universe
 SOURCES
 fi
 
-echo "==> [3/7] Mounting virtual filesystems for isolated chroot..."
+echo "==> [3/8] Mounting virtual filesystems for isolated chroot..."
 mount --bind /dev "${ROOTFS}/dev"
 mount --bind /dev/pts "${ROOTFS}/dev/pts"
 mount -t proc proc "${ROOTFS}/proc"
@@ -41,16 +44,38 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "==> [4/7] Installing Kernel, KDE Plasma, Wayland, Calamares & System Packages..."
+echo "==> [4/8] Installing Kernel, KDE Plasma, Wayland, Calamares & System Packages..."
 PACKAGES=$(grep -vE '^\s*#|^\s*$' "${WORKSPACE}/packages/kde-plasma/packages.list" | tr '\n' ' ')
 chroot "${ROOTFS}" /usr/bin/env DEBIAN_FRONTEND=noninteractive bash -c "
     apt-get update &&
-    apt-get install -y --no-install-recommends ${PACKAGES} &&
+    apt-get install -y --no-install-recommends ${PACKAGES}
+"
+
+echo "==> [5/8] Installing Zoho Ulaa Browser as Default Web Browser..."
+chroot "${ROOTFS}" /usr/bin/env DEBIAN_FRONTEND=noninteractive bash -c "
+    curl -fsSL https://ulaa.com/release/linux/stable/install-ulaa-browser.sh -o /tmp/install-ulaa.sh &&
+    chmod +x /tmp/install-ulaa.sh &&
+    yes | bash /tmp/install-ulaa.sh &&
+    rm -f /tmp/install-ulaa.sh &&
     apt-get clean &&
     rm -rf /var/lib/apt/lists/*
 "
 
-echo "==> [5/7] Configuring Zoho OS identity, Wayland SDDM & live user..."
+ULAA_DESKTOP=$(find "${ROOTFS}/usr/share/applications" -iname "*ulaa*.desktop" -printf "%f\n" | head -n 1)
+ULAA_DESKTOP="${ULAA_DESKTOP:-ulaa-browser.desktop}"
+
+mkdir -p "${ROOTFS}/etc/xdg" "${ROOTFS}/etc/skel/.config"
+cat << MIME > "${ROOTFS}/etc/xdg/mimeapps.list"
+[Default Applications]
+text/html=${ULAA_DESKTOP}
+x-scheme-handler/http=${ULAA_DESKTOP}
+x-scheme-handler/https=${ULAA_DESKTOP}
+x-scheme-handler/about=${ULAA_DESKTOP}
+x-scheme-handler/unknown=${ULAA_DESKTOP}
+MIME
+cp "${ROOTFS}/etc/xdg/mimeapps.list" "${ROOTFS}/etc/skel/.config/mimeapps.list"
+
+echo "==> [6/8] Configuring Zoho OS identity, Wayland SDDM & live user..."
 cat << 'OSREL' > "${ROOTFS}/etc/os-release"
 PRETTY_NAME="Zoho OS 1.0 (Resolute)"
 NAME="Zoho OS"
@@ -77,7 +102,7 @@ chroot "${ROOTFS}" bash -c "
     systemctl enable sddm NetworkManager
 "
 
-echo "==> [6/7] Installing Calamares configurations & Desktop installer shortcut..."
+echo "==> [7/8] Installing Calamares, Wallpapers & Default Plasma Wallpaper Config..."
 mkdir -p "${ROOTFS}/etc/calamares/modules"
 cp "${WORKSPACE}/packages/calamares/settings.conf" "${ROOTFS}/etc/calamares/settings.conf"
 cp "${WORKSPACE}/packages/calamares/modules/"*.conf "${ROOTFS}/etc/calamares/modules/"
@@ -98,7 +123,47 @@ DESKTOP
 chmod +x "${ROOTFS}/home/zoho/Desktop/install-zoho-os.desktop"
 chroot "${ROOTFS}" chown -R zoho:zoho /home/zoho/Desktop
 
-echo "==> [7/7] Updating initramfs & cleaning temporary chroot files..."
+mkdir -p "${ROOTFS}/usr/share/wallpapers"
+cp -r "${WORKSPACE}/artworks/wallpapers/"* "${ROOTFS}/usr/share/wallpapers/"
+chmod -R a+rX "${ROOTFS}/usr/share/wallpapers/Zoho-"*
+
+# Override default wallpaper in Breeze Look-and-Feel & Plasma Desktop shell layout
+for lnf in org.kde.breeze.desktop org.kde.breezedark.desktop; do
+    DEFAULTS_FILE="${ROOTFS}/usr/share/plasma/look-and-feel/${lnf}/contents/defaults"
+    if [[ -f "${DEFAULTS_FILE}" ]]; then
+        sed -i 's/^Image=.*/Image=Zoho-Dark-ColorLogo/' "${DEFAULTS_FILE}"
+    fi
+done
+
+LAYOUT_JS="${ROOTFS}/usr/share/plasma/shells/org.kde.plasma.desktop/contents/layout.js"
+if [[ -f "${LAYOUT_JS}" ]]; then
+    sed -i 's|Sub-Arctic|file:///usr/share/wallpapers/Zoho-Dark-ColorLogo/contents/images/1920x1080.png|g' "${LAYOUT_JS}"
+fi
+
+mkdir -p "${ROOTFS}/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates"
+cp "${WORKSPACE}/packages/configurations/plasma/set-default-wallpaper.js" \
+   "${ROOTFS}/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/01-zoho-default-wallpaper.js"
+
+echo "==> [7b/8] Installing Zoho Suite Launchers, SDDM Wallpaper & Dark Theme Defaults..."
+bash "${WORKSPACE}/packages/configurations/zoho-apps/create-zoho-apps.sh"
+cp -r /usr/share/applications/zoho-*.desktop "${ROOTFS}/usr/share/applications/" 2>/dev/null || true
+rm -f /usr/share/applications/zoho-*.desktop
+
+cp "${WORKSPACE}/packages/configurations/branding/kcm-about-distrorc" "${ROOTFS}/etc/xdg/kcm-about-distrorc"
+
+mkdir -p "${ROOTFS}/usr/share/sddm/themes/breeze"
+cat << 'SDDMTHEME' > "${ROOTFS}/usr/share/sddm/themes/breeze/theme.conf.user"
+[General]
+background=/usr/share/wallpapers/Zoho-Dark-ColorLogo/contents/images/1920x1080.png
+type=image
+SDDMTHEME
+
+cat << 'KDEGLOBALS' > "${ROOTFS}/etc/xdg/kdeglobals"
+[KDE]
+LookAndFeelPackage=org.kde.breezedark.desktop
+KDEGLOBALS
+
+echo "==> [8/8] Updating initramfs & cleaning temporary chroot files..."
 chroot "${ROOTFS}" update-initramfs -u -k all
 rm -f "${ROOTFS}/etc/resolv.conf"
 ln -sf /run/systemd/resolve/stub-resolv.conf "${ROOTFS}/etc/resolv.conf"

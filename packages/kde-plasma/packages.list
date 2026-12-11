@@ -51,3 +51,15 @@ parted
 rsync
 squashfs-tools
 os-prober
+
+# Ulaa Browser Runtime Dependencies & Desktop Utilities
+wget
+gnupg
+xdg-utils
+libnss3
+libgbm1
+libxss1
+fonts-liberation
+ark
+kde-spectacle
+gwenview
