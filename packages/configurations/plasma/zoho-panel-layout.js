@@ -31,7 +31,7 @@ var layout = {
                         },
                         "/General": {
                             "favoritesPortedToKAstats": "true",
-                            "icon": "start-here-kde-symbolic",
+                            "icon": "zoho-start",
                             "systemFavorites": "suspend,hibernate,reboot,shutdown"
                         }
                     },

@@ -26,7 +26,7 @@ Comment=${comment}
 Exec=${ULAA_BIN} --app=${url}
 Icon=${icon}
 Terminal=false
-Categories=${categories}
+Categories=ZohoSuite;${categories}
 StartupNotify=true
 DESKTOP
 done
