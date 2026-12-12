@@ -158,12 +158,10 @@ rm -f /usr/share/applications/zoho-*.desktop
 
 cp "${WORKSPACE}/packages/configurations/branding/kcm-about-distrorc" "${ROOTFS}/etc/xdg/kcm-about-distrorc"
 
-mkdir -p "${ROOTFS}/usr/share/sddm/themes/breeze"
-cat << 'SDDMTHEME' > "${ROOTFS}/usr/share/sddm/themes/breeze/theme.conf.user"
-[General]
-background=/usr/share/wallpapers/Zoho-Dark-ColorLogo/contents/images/1920x1080.png
-type=image
-SDDMTHEME
+mkdir -p "${ROOTFS}/usr/share/sddm/themes/zoho-os"
+cp -r "${WORKSPACE}/artworks/sddm/zoho-os/"* "${ROOTFS}/usr/share/sddm/themes/zoho-os/"
+chmod -R a+rX "${ROOTFS}/usr/share/sddm/themes/zoho-os"
+cp "${WORKSPACE}/packages/configurations/sddm/20-zoho-theme.conf" "${ROOTFS}/etc/sddm.conf.d/20-zoho-theme.conf"
 
 mkdir -p "${ROOTFS}/usr/share/icons/ZohoOS"
 cp -r "${WORKSPACE}/artworks/icons/ZohoOS/"* "${ROOTFS}/usr/share/icons/ZohoOS/"
