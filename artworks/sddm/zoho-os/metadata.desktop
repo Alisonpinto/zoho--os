@@ -1,0 +1,16 @@
+[SddmGreeterTheme]
+Name=ZohoOS
+Description=Official ZohoOS Login Screen Theme for KDE Plasma Wayland
+Author=Alison Pinto
+Copyright=(c) 2026 ZohoOS Project
+License=CC-BY-SA-4.0
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/Alisonpinto/zoho--os
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=zoho-os
+Theme-API=2.0
+QtVersion=6
