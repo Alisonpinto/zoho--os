@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Launch official Zoho WorkDrive TrueSync / Sync Linux client if installed
+for bin in \
+    /usr/bin/zoho-workdrive-truesync \
+    /usr/bin/zoho-workdrive \
+    /opt/ZohoWorkDriveTrueSync/ZohoWorkDriveTrueSync \
+    /opt/ZohoWorkDrive/ZohoWorkDrive \
+    "${HOME}/Applications/ZohoWorkDriveTrueSync.AppImage" \
+    "${HOME}/Applications/ZohoWorkDrive.AppImage"; do
+    if [[ -x "${bin}" ]]; then
+        exec "${bin}" "$@"
+    fi
+done
+
+# If invoked with --autostart and native client isn't installed yet, exit silently
+if [[ "${1:-}" == "--autostart" ]]; then
+    exit 0
+fi
+
+# Otherwise open Zoho WorkDrive Web in isolated Ulaa app mode
+exec /usr/local/bin/zoho-app-launcher zoho-workdrive "https://workdrive.zoho.com" "ZohoWorkDrive" "$@"

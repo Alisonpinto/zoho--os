@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Service
+MimeType=all/all;
+Actions=copyToWorkDrive;openWorkDriveWeb;
+X-KDE-Submenu=Zoho WorkDrive
+Icon=zoho-workdrive
+
+[Desktop Action copyToWorkDrive]
+Name=Copy to Zoho WorkDrive Folder
+Icon=folder-cloud
+Exec=bash -c 'mkdir -p "$HOME/Zoho WorkDrive" && cp -r "$@" "$HOME/Zoho WorkDrive/" && notify-send -i zoho-workdrive "Zoho WorkDrive" "Copied to ~/Zoho WorkDrive for synchronization."' bash %F
+
+[Desktop Action openWorkDriveWeb]
+Name=Open Zoho WorkDrive in Ulaa
+Icon=zoho-workdrive
+Exec=/usr/local/bin/zoho-workdrive-sync

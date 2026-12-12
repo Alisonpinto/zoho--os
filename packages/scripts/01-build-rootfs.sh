@@ -157,6 +157,18 @@ chroot "${ROOTFS}" bash -c "
 mkdir -p "${ROOTFS}/usr/share/doc/zoho-os"
 cp "${WORKSPACE}/artworks/branding/KEYBOARD-SHORTCUTS.md" "${ROOTFS}/usr/share/doc/zoho-os/KEYBOARD-SHORTCUTS.md"
 cp "${WORKSPACE}/docs/ZOHO-WORKPLACE-APPS.md" "${ROOTFS}/usr/share/doc/zoho-os/ZOHO-WORKPLACE-APPS.md"
+cp "${WORKSPACE}/docs/ZOHO-WORKDRIVE-INTEGRATION.md" "${ROOTFS}/usr/share/doc/zoho-os/ZOHO-WORKDRIVE-INTEGRATION.md"
+
+# Install Zoho WorkDrive sync wrapper, autostart, Dolphin Places & KIO service menu
+install -m 0755 "${WORKSPACE}/packages/configurations/workdrive/zoho-workdrive-sync" "${ROOTFS}/usr/local/bin/zoho-workdrive-sync"
+mkdir -p "${ROOTFS}/etc/xdg/autostart" "${ROOTFS}/usr/share/kio/servicemenus" "${ROOTFS}/etc/skel/Zoho WorkDrive" "${ROOTFS}/etc/skel/.local/share"
+cp "${WORKSPACE}/packages/configurations/workdrive/zoho-workdrive-sync.desktop" "${ROOTFS}/etc/xdg/autostart/zoho-workdrive-sync.desktop"
+cp "${WORKSPACE}/packages/configurations/workdrive/zoho-workdrive-servicemenu.desktop" "${ROOTFS}/usr/share/kio/servicemenus/zoho-workdrive.desktop"
+cp "${WORKSPACE}/packages/configurations/workdrive/skel/.local/share/user-places.xbel" "${ROOTFS}/etc/skel/.local/share/user-places.xbel"
+cat << 'DIRENTRY' > "${ROOTFS}/etc/skel/Zoho WorkDrive/.directory"
+[Desktop Entry]
+Icon=folder-cloud
+DIRENTRY
 
 # Install ZohoOS Application Launcher icon, Kickoff favorites & Zoho Suite menu category
 mkdir -p "${ROOTFS}/usr/share/icons/hicolor/256x256/apps"
