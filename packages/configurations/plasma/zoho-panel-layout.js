@@ -112,7 +112,7 @@ var layout = {
                         },
                         "/General": {
                             "favoritesPortedToKAstats": "true",
-                            "icon": "/usr/share/icons/ZohoOS/apps/256x256/zoho-start.png",
+                            "icon": "zoho-start",
                             "systemFavorites": "suspend,hibernate,reboot,shutdown"
                         }
                     },
