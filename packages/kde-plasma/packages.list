@@ -64,3 +64,7 @@ ark
 kde-spectacle
 gwenview
 papirus-icon-theme
+
+# Plymouth Boot Splash
+plymouth
+plymouth-label

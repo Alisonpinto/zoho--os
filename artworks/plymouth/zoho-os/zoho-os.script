@@ -1,0 +1,97 @@
+# ZohoOS Plymouth Boot & Shutdown Animation Script
+# Matches ZohoOS Design System (#0D0F12 base, #1E222B track, #0067FF Zoho Blue)
+
+Window.SetBackgroundTopColor(0.051, 0.059, 0.071);
+Window.SetBackgroundBottomColor(0.051, 0.059, 0.071);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+
+# Centered ZohoOS Logo
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.x = (screen_w - logo.image.GetWidth()) / 2;
+logo.y = (screen_h - logo.image.GetHeight()) / 2 - 48;
+logo.sprite.SetPosition(logo.x, logo.y, 10);
+
+# Progress Bar Track (#1E222B -> 0.118, 0.133, 0.169)
+bar_w = 240;
+bar_h = 6;
+bar_x = (screen_w - bar_w) / 2;
+bar_y = logo.y + logo.image.GetHeight() + 36;
+
+track_img = Image.Solid(bar_w, bar_h, 0.118, 0.133, 0.169, 1.0);
+track_sprite = Sprite(track_img);
+track_sprite.SetPosition(bar_x, bar_y, 10);
+
+# Animated Zoho Blue Bar (#0067FF -> 0.0, 0.404, 1.0)
+fill_sprite = Sprite();
+fill_sprite.SetPosition(bar_x, bar_y, 11);
+
+global.progress = 0.0;
+global.tick = 0;
+
+fun refresh_callback() {
+    global.tick++;
+    # Smoothly animate sweep even during shutdown or indeterminate steps
+    if (global.progress > 0.02) {
+        current_w = Math.Int(bar_w * global.progress);
+        if (current_w < 8) current_w = 8;
+        if (current_w > bar_w) current_w = bar_w;
+        fill_img = Image.Solid(current_w, bar_h, 0.0, 0.404, 1.0, 1.0);
+        fill_sprite.SetImage(fill_img);
+        fill_sprite.SetPosition(bar_x, bar_y, 11);
+    } else {
+        pulse_w = 72;
+        travel = bar_w - pulse_w;
+        phase = (Math.Sin(global.tick * 0.08) + 1.0) / 2.0;
+        offset = Math.Int(travel * phase);
+        fill_img = Image.Solid(pulse_w, bar_h, 0.0, 0.404, 1.0, 1.0);
+        fill_sprite.SetImage(fill_img);
+        fill_sprite.SetPosition(bar_x + offset, bar_y, 11);
+    }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun boot_progress_callback(duration, progress) {
+    global.progress = progress;
+}
+Plymouth.SetBootProgressFunction(boot_progress_callback);
+
+# Status Message Display
+msg_sprite = Sprite();
+fun message_callback(text) {
+    msg_img = Image.Text(text, 0.604, 0.639, 0.698, 1.0, "Noto Sans 11");
+    msg_sprite.SetImage(msg_img);
+    msg_sprite.SetPosition((screen_w - msg_img.GetWidth()) / 2, bar_y + 24, 10);
+}
+Plymouth.SetMessageFunction(message_callback);
+
+# Password / LUKS Prompt Support
+prompt_sprite = Sprite();
+bullets_sprite = Sprite();
+fun display_password_callback(prompt, bullets) {
+    p_img = Image.Text(prompt, 0.953, 0.961, 0.973, 1.0, "Noto Sans 12");
+    prompt_sprite.SetImage(p_img);
+    prompt_sprite.SetPosition((screen_w - p_img.GetWidth()) / 2, bar_y + 28, 10);
+
+    dots = "";
+    for (i = 0; i < bullets; i++) dots += "• ";
+    b_img = Image.Text(dots, 0.0, 0.404, 1.0, 1.0, "Noto Sans 14");
+    bullets_sprite.SetImage(b_img);
+    bullets_sprite.SetPosition((screen_w - b_img.GetWidth()) / 2, bar_y + 52, 10);
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun display_normal_callback() {
+    prompt_sprite.SetImage(Image.Text("", 1, 1, 1, 0));
+    bullets_sprite.SetImage(Image.Text("", 1, 1, 1, 0));
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+fun quit_callback() {
+    logo.sprite.SetOpacity(0);
+    track_sprite.SetOpacity(0);
+    fill_sprite.SetOpacity(0);
+}
+Plymouth.SetQuitFunction(quit_callback);
