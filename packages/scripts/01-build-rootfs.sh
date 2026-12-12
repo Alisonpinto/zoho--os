@@ -169,9 +169,22 @@ cp -r "${WORKSPACE}/artworks/icons/ZohoOS/"* "${ROOTFS}/usr/share/icons/ZohoOS/"
 chmod -R a+rX "${ROOTFS}/usr/share/icons/ZohoOS"
 chroot "${ROOTFS}" gtk-update-icon-cache -f /usr/share/icons/ZohoOS 2>/dev/null || true
 
+mkdir -p "${ROOTFS}/usr/share/color-schemes" "${ROOTFS}/usr/share/plasma/look-and-feel"
+cp "${WORKSPACE}/artworks/themes/color-schemes/"*.colors "${ROOTFS}/usr/share/color-schemes/"
+cp -r "${WORKSPACE}/artworks/themes/look-and-feel/"* "${ROOTFS}/usr/share/plasma/look-and-feel/"
+chmod -R a+rX "${ROOTFS}/usr/share/color-schemes" "${ROOTFS}/usr/share/plasma/look-and-feel/org.zohoos."*
+cp "${WORKSPACE}/packages/configurations/themes/breezerc" "${ROOTFS}/etc/xdg/breezerc"
+cp "${WORKSPACE}/packages/configurations/themes/zoho-theme" "${ROOTFS}/usr/local/bin/zoho-theme"
+chmod +x "${ROOTFS}/usr/local/bin/zoho-theme"
+
 cat << 'KDEGLOBALS' > "${ROOTFS}/etc/xdg/kdeglobals"
+[General]
+ColorScheme=ZohoOSDark
+Name=ZohoOS Dark
+
 [KDE]
-LookAndFeelPackage=org.kde.breezedark.desktop
+LookAndFeelPackage=org.zohoos.dark.desktop
+widgetStyle=Breeze
 
 [Icons]
 Theme=ZohoOS

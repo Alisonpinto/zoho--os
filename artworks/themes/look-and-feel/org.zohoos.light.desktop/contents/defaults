@@ -1,0 +1,20 @@
+[kdeglobals][KDE]
+widgetStyle=Breeze
+
+[kdeglobals][General]
+ColorScheme=ZohoOSLight
+font=Inter,10,-1,5,400,0,0,0,0,0
+fixed=JetBrains Mono,10,-1,5,400,0,0,0,0,0
+
+[kdeglobals][Icons]
+Theme=ZohoOS
+
+[plasmarc][Theme]
+name=breeze-light
+
+[Wallpaper]
+Image=file:///usr/share/wallpapers/Zoho-Light/contents/images/1920x1080.png
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze
