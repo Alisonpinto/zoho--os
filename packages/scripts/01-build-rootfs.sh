@@ -156,6 +156,7 @@ chroot "${ROOTFS}" bash -c "
 "
 mkdir -p "${ROOTFS}/usr/share/doc/zoho-os"
 cp "${WORKSPACE}/artworks/branding/KEYBOARD-SHORTCUTS.md" "${ROOTFS}/usr/share/doc/zoho-os/KEYBOARD-SHORTCUTS.md"
+cp "${WORKSPACE}/docs/ZOHO-WORKPLACE-APPS.md" "${ROOTFS}/usr/share/doc/zoho-os/ZOHO-WORKPLACE-APPS.md"
 
 # Install ZohoOS Application Launcher icon, Kickoff favorites & Zoho Suite menu category
 mkdir -p "${ROOTFS}/usr/share/icons/hicolor/256x256/apps"
