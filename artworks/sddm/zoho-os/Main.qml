@@ -1,6 +1,6 @@
 import QtQuick 2.15
-import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
+import QtQuick.Controls 2.15 as QQC2
 import SddmComponents 2.0
 
 Rectangle {
@@ -119,8 +119,8 @@ Rectangle {
                 font.weight: Font.Medium
             }
 
-            // User Selector
-            ComboBox {
+            // User Selector (explicitly namespaced QQC2.ComboBox)
+            QQC2.ComboBox {
                 id: userSelector
                 Layout.fillWidth: true
                 Layout.preferredHeight: 38
@@ -146,8 +146,8 @@ Rectangle {
                 }
             }
 
-            // Password Input
-            TextField {
+            // Password Input (explicitly namespaced QQC2.TextField)
+            QQC2.TextField {
                 id: passwordInput
                 Layout.fillWidth: true
                 Layout.preferredHeight: 40
@@ -185,25 +185,28 @@ Rectangle {
             }
 
             // Sign In Button
-            Button {
+            Rectangle {
                 id: loginButton
                 Layout.fillWidth: true
                 Layout.preferredHeight: 40
-                text: textConstants.login || "Sign In"
-                onClicked: sddm.login(userSelector.currentText, passwordInput.text, sessionSelector.currentIndex)
+                radius: 8
+                color: loginMouse.containsMouse ? "#1A78FF" : (config.accentColor || "#0067FF")
 
-                background: Rectangle {
-                    radius: 8
-                    color: loginButton.hovered ? "#1A78FF" : (config.accentColor || "#0067FF")
-                }
-                contentItem: Text {
-                    text: loginButton.text
+                Text {
+                    anchors.centerIn: parent
+                    text: textConstants.login || "Sign In"
                     color: "#FFFFFF"
                     font.family: config.font || "Noto Sans"
                     font.pixelSize: 14
                     font.weight: Font.DemiBold
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
+                }
+
+                MouseArea {
+                    id: loginMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: sddm.login(userSelector.currentText, passwordInput.text, sessionSelector.currentIndex)
                 }
             }
         }
@@ -218,7 +221,7 @@ Rectangle {
         anchors.leftMargin: 36
         anchors.rightMargin: 36
 
-        ComboBox {
+        QQC2.ComboBox {
             id: sessionSelector
             Layout.preferredWidth: 210
             Layout.preferredHeight: 34
@@ -248,34 +251,73 @@ Rectangle {
         Row {
             spacing: 12
 
-            Button {
+            Rectangle {
                 visible: sddm.canSuspend
                 width: 84
                 height: 34
-                text: textConstants.suspend || "Sleep"
-                onClicked: sddm.suspend()
-                background: Rectangle { radius: 8; color: "#15181E"; border.color: "#2F3542"; border.width: 1 }
-                contentItem: Text { text: parent.text; color: "#F3F5F8"; font.pixelSize: 12; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+                radius: 8
+                color: sleepMouse.containsMouse ? "#1E222B" : "#15181E"
+                border.color: "#2F3542"
+                border.width: 1
+                Text {
+                    anchors.centerIn: parent
+                    text: textConstants.suspend || "Sleep"
+                    color: "#F3F5F8"
+                    font.pixelSize: 12
+                }
+                MouseArea {
+                    id: sleepMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: sddm.suspend()
+                }
             }
 
-            Button {
+            Rectangle {
                 visible: sddm.canReboot
                 width: 84
                 height: 34
-                text: textConstants.reboot || "Restart"
-                onClicked: sddm.reboot()
-                background: Rectangle { radius: 8; color: "#15181E"; border.color: "#2F3542"; border.width: 1 }
-                contentItem: Text { text: parent.text; color: "#F3F5F8"; font.pixelSize: 12; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+                radius: 8
+                color: rebootMouse.containsMouse ? "#1E222B" : "#15181E"
+                border.color: "#2F3542"
+                border.width: 1
+                Text {
+                    anchors.centerIn: parent
+                    text: textConstants.reboot || "Restart"
+                    color: "#F3F5F8"
+                    font.pixelSize: 12
+                }
+                MouseArea {
+                    id: rebootMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: sddm.reboot()
+                }
             }
 
-            Button {
+            Rectangle {
                 visible: sddm.canPowerOff
                 width: 96
                 height: 34
-                text: textConstants.shutdown || "Shut Down"
-                onClicked: sddm.powerOff()
-                background: Rectangle { radius: 8; color: "#15181E"; border.color: "#E42527"; border.width: 1 }
-                contentItem: Text { text: parent.text; color: "#F3F5F8"; font.pixelSize: 12; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+                radius: 8
+                color: shutdownMouse.containsMouse ? "#2B1618" : "#15181E"
+                border.color: "#E42527"
+                border.width: 1
+                Text {
+                    anchors.centerIn: parent
+                    text: textConstants.shutdown || "Shut Down"
+                    color: "#F3F5F8"
+                    font.pixelSize: 12
+                }
+                MouseArea {
+                    id: shutdownMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: sddm.powerOff()
+                }
             }
         }
     }
