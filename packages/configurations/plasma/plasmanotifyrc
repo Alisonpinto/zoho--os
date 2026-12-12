@@ -1,0 +1,8 @@
+[Notifications]
+PopupPosition=BottomRight
+PopupTimeout=5000
+LowPriorityHistory=false
+
+[DoNotDisturb]
+WhenFullscreen=true
+WhenScreensMirrored=true

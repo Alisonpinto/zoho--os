@@ -138,6 +138,7 @@ done
 LAYOUT_JS="${ROOTFS}/usr/share/plasma/shells/org.kde.plasma.desktop/contents/layout.js"
 cp "${WORKSPACE}/packages/configurations/plasma/zoho-panel-layout.js" "${LAYOUT_JS}"
 cp "${WORKSPACE}/packages/configurations/plasma/plasmashellrc" "${ROOTFS}/etc/xdg/plasmashellrc"
+cp "${WORKSPACE}/packages/configurations/plasma/plasmanotifyrc" "${ROOTFS}/etc/xdg/plasmanotifyrc"
 
 # Install ZohoOS Application Launcher icon, Kickoff favorites & Zoho Suite menu category
 mkdir -p "${ROOTFS}/usr/share/icons/hicolor/256x256/apps"
