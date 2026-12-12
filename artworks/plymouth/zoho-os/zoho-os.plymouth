@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=ZohoOS
+Description=Official ZohoOS Boot and Shutdown Splash Screen
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/zoho-os
+ScriptFile=/usr/share/plymouth/themes/zoho-os/zoho-os.script

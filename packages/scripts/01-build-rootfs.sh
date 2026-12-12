@@ -177,6 +177,22 @@ Theme=ZohoOS
 KDEGLOBALS
 
 echo "==> [8/8] Updating initramfs & cleaning temporary chroot files..."
+# Install & activate ZohoOS Plymouth boot splash theme before building initramfs
+mkdir -p "${ROOTFS}/usr/share/plymouth/themes/zoho-os"
+cp -r "${WORKSPACE}/artworks/plymouth/zoho-os/"* "${ROOTFS}/usr/share/plymouth/themes/zoho-os/"
+chmod -R a+rX "${ROOTFS}/usr/share/plymouth/themes/zoho-os"
+mkdir -p "${ROOTFS}/etc/plymouth"
+cat << 'PLYCONF' > "${ROOTFS}/etc/plymouth/plymouthd.conf"
+[Daemon]
+Theme=zoho-os
+ShowDelay=0
+DeviceTimeout=8
+PLYCONF
+chroot "${ROOTFS}" bash -c "
+    update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/zoho-os/zoho-os.plymouth 200 &&
+    update-alternatives --set default.plymouth /usr/share/plymouth/themes/zoho-os/zoho-os.plymouth
+"
+
 chroot "${ROOTFS}" update-initramfs -u -k all
 rm -f "${ROOTFS}/etc/resolv.conf"
 ln -sf /run/systemd/resolve/stub-resolv.conf "${ROOTFS}/etc/resolv.conf"
