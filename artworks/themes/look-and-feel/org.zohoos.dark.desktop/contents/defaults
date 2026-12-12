@@ -13,7 +13,7 @@ Theme=ZohoOS
 name=breeze-dark
 
 [Wallpaper]
-Image=file:///usr/share/wallpapers/Zoho-Dark-ColorLogo/contents/images/1920x1080.png
+Image=file:///usr/share/wallpapers/Zoho-Dark-ColorLogo
 
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.breeze

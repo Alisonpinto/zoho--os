@@ -95,7 +95,7 @@ var layout = {
                 },
                 "/Wallpaper/org.kde.image/General": {
                     "FillMode": "2",
-                    "Image": "file:///usr/share/wallpapers/Zoho-Dark-ColorLogo/contents/images/1920x1080.png"
+                    "Image": "file:///usr/share/wallpapers/Zoho-Dark-ColorLogo"
                 }
             },
             "wallpaperPlugin": "org.kde.image"
