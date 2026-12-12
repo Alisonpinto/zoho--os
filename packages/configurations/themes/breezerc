@@ -1,0 +1,9 @@
+[Common]
+OutlineCloseButton=true
+ShadowSize=ShadowMedium
+ShadowStrength=115
+
+[Windeco]
+BorderSize=None
+ButtonSize=Normal
+DrawBorderOnMaximizedWindows=false

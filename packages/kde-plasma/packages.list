@@ -72,3 +72,6 @@ plymouth-label
 # Desktop Widgets & System Monitoring
 plasma-widgets-addons
 ksystemstats
+
+# GTK & Portal Theme Synchronization
+kde-gtk-config

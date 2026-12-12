@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{"Name": "Alison Pinto"}],
+        "Category": "Global Themes",
+        "Description": "Official ZohoOS Dark Global Theme with Zoho Blue accents and dark surfaces",
+        "EnabledByDefault": true,
+        "Id": "org.zohoos.dark.desktop",
+        "License": "CC-BY-SA-4.0",
+        "Name": "ZohoOS Dark"
+    }
+}

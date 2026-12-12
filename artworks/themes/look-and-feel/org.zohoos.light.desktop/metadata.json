@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{"Name": "Alison Pinto"}],
+        "Category": "Global Themes",
+        "Description": "Official ZohoOS Light Global Theme with clean daylight surfaces and Zoho Blue accents",
+        "EnabledByDefault": true,
+        "Id": "org.zohoos.light.desktop",
+        "License": "CC-BY-SA-4.0",
+        "Name": "ZohoOS Light"
+    }
+}

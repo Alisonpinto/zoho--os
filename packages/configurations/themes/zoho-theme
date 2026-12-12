@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODE="${1:-}"
+case "${MODE}" in
+    dark)
+        lookandfeeltool -a org.zohoos.dark.desktop
+        echo "Switched ZohoOS theme to Dark mode."
+        ;;
+    light)
+        lookandfeeltool -a org.zohoos.light.desktop
+        echo "Switched ZohoOS theme to Light mode."
+        ;;
+    *)
+        echo "Usage: zoho-theme [dark|light]"
+        exit 1
+        ;;
+esac
