@@ -136,9 +136,8 @@ for lnf in org.kde.breeze.desktop org.kde.breezedark.desktop; do
 done
 
 LAYOUT_JS="${ROOTFS}/usr/share/plasma/shells/org.kde.plasma.desktop/contents/layout.js"
-if [[ -f "${LAYOUT_JS}" ]]; then
-    sed -i 's|Sub-Arctic|file:///usr/share/wallpapers/Zoho-Dark-ColorLogo/contents/images/1920x1080.png|g' "${LAYOUT_JS}"
-fi
+cp "${WORKSPACE}/packages/configurations/plasma/zoho-panel-layout.js" "${LAYOUT_JS}"
+cp "${WORKSPACE}/packages/configurations/plasma/plasmashellrc" "${ROOTFS}/etc/xdg/plasmashellrc"
 
 mkdir -p "${ROOTFS}/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates"
 cp "${WORKSPACE}/packages/configurations/plasma/set-default-wallpaper.js" \
