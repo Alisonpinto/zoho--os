@@ -145,6 +145,15 @@ cp "${WORKSPACE}/packages/configurations/plasma/plasmanotifyrc" "${ROOTFS}/etc/x
 # Install ZohoOS global keyboard shortcuts, virtual desktops & shortcut guide
 cp "${WORKSPACE}/packages/configurations/shortcuts/kwinrc" "${ROOTFS}/etc/xdg/kwinrc"
 cp "${WORKSPACE}/packages/configurations/shortcuts/kglobalshortcutsrc" "${ROOTFS}/etc/xdg/kglobalshortcutsrc"
+
+# Configure system-wide default applications & persistent MIME associations
+cp "${WORKSPACE}/packages/configurations/mimeapps/mimeapps.list" "${ROOTFS}/etc/xdg/mimeapps.list"
+mkdir -p "${ROOTFS}/usr/share/applications"
+cp "${WORKSPACE}/packages/configurations/mimeapps/mimeapps.list" "${ROOTFS}/usr/share/applications/kde-mimeapps.list"
+chroot "${ROOTFS}" bash -c "
+    update-mime-database /usr/share/mime 2>/dev/null || true
+    update-desktop-database /usr/share/applications 2>/dev/null || true
+"
 mkdir -p "${ROOTFS}/usr/share/doc/zoho-os"
 cp "${WORKSPACE}/artworks/branding/KEYBOARD-SHORTCUTS.md" "${ROOTFS}/usr/share/doc/zoho-os/KEYBOARD-SHORTCUTS.md"
 
@@ -187,6 +196,7 @@ chmod +x "${ROOTFS}/usr/local/bin/zoho-theme"
 
 cat << 'KDEGLOBALS' > "${ROOTFS}/etc/xdg/kdeglobals"
 [General]
+BrowserApplication=ulaa-browser.desktop
 ColorScheme=ZohoOSDark
 Name=ZohoOS Dark
 
