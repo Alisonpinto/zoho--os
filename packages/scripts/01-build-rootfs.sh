@@ -139,6 +139,14 @@ LAYOUT_JS="${ROOTFS}/usr/share/plasma/shells/org.kde.plasma.desktop/contents/lay
 cp "${WORKSPACE}/packages/configurations/plasma/zoho-panel-layout.js" "${LAYOUT_JS}"
 cp "${WORKSPACE}/packages/configurations/plasma/plasmashellrc" "${ROOTFS}/etc/xdg/plasmashellrc"
 
+# Install ZohoOS Application Launcher icon, Kickoff favorites & Zoho Suite menu category
+mkdir -p "${ROOTFS}/usr/share/icons/hicolor/256x256/apps"
+cp "${WORKSPACE}/artworks/icons/zoho-start.png" "${ROOTFS}/usr/share/icons/hicolor/256x256/apps/zoho-start.png"
+mkdir -p "${ROOTFS}/usr/share/desktop-directories" "${ROOTFS}/etc/xdg/menus/applications-merged"
+cp "${WORKSPACE}/packages/configurations/launcher/zoho-suite.directory" "${ROOTFS}/usr/share/desktop-directories/zoho-suite.directory"
+cp "${WORKSPACE}/packages/configurations/launcher/zoho-suite.menu" "${ROOTFS}/etc/xdg/menus/applications-merged/zoho-suite.menu"
+cp "${WORKSPACE}/packages/configurations/launcher/kickoffrc" "${ROOTFS}/etc/xdg/kickoffrc"
+
 mkdir -p "${ROOTFS}/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates"
 cp "${WORKSPACE}/packages/configurations/plasma/set-default-wallpaper.js" \
    "${ROOTFS}/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/01-zoho-default-wallpaper.js"
