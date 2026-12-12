@@ -185,6 +185,7 @@ mkdir -p "${ROOTFS}/usr/share/icons/ZohoOS"
 cp -r "${WORKSPACE}/artworks/icons/ZohoOS/"* "${ROOTFS}/usr/share/icons/ZohoOS/"
 chmod -R a+rX "${ROOTFS}/usr/share/icons/ZohoOS"
 chroot "${ROOTFS}" gtk-update-icon-cache -f /usr/share/icons/ZohoOS 2>/dev/null || true
+chroot "${ROOTFS}" gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
 
 mkdir -p "${ROOTFS}/usr/share/color-schemes" "${ROOTFS}/usr/share/plasma/look-and-feel"
 cp "${WORKSPACE}/artworks/themes/color-schemes/"*.colors "${ROOTFS}/usr/share/color-schemes/"

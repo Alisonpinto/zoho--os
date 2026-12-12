@@ -4,7 +4,7 @@ Comment=Official ZohoOS Desktop Icon Theme (Dark-optimized, built on Papirus-Dar
 Inherits=Papirus-Dark,breeze-dark,hicolor
 Example=folder
 
-Directories=apps/scalable,places/scalable
+Directories=apps/scalable,apps/256x256,places/scalable
 
 [apps/scalable]
 Context=Applications
@@ -16,6 +16,13 @@ Type=Scalable
 [places/scalable]
 Context=Places
 Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable
+
+[apps/256x256]
+Context=Applications
+Size=256
 MinSize=16
 MaxSize=512
 Type=Scalable
