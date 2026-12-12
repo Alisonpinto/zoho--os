@@ -62,9 +62,14 @@ var layout = {
                             "immutability": "1"
                         },
                         "/General": {
-                            "extraItems": "org.kde.plasma.networkmanagement,org.kde.plasma.volume,org.kde.plasma.battery,org.kde.plasma.bluetooth,org.kde.plasma.clipboard,org.kde.plasma.notifications",
-                            "knownItems": "org.kde.plasma.networkmanagement,org.kde.plasma.volume,org.kde.plasma.battery,org.kde.plasma.bluetooth,org.kde.plasma.clipboard,org.kde.plasma.notifications",
-                            "scaleIconsToFit": "true"
+                            "disabledItems": "org.kde.plasma.vault,org.kde.kscreen,org.kde.plasma.keyboardlayout",
+                            "extraItems": "org.kde.plasma.networkmanagement,org.kde.plasma.volume,org.kde.plasma.battery,org.kde.plasma.notifications,org.kde.plasma.bluetooth,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier",
+                            "hiddenItems": "org.kde.plasma.bluetooth,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier",
+                            "iconSpacing": "1",
+                            "knownItems": "org.kde.plasma.networkmanagement,org.kde.plasma.volume,org.kde.plasma.battery,org.kde.plasma.notifications,org.kde.plasma.bluetooth,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier",
+                            "scaleIconsToFit": "true",
+                            "showAllItems": "false",
+                            "shownItems": "org.kde.plasma.networkmanagement,org.kde.plasma.volume,org.kde.plasma.battery,org.kde.plasma.notifications"
                         }
                     },
                     "plugin": "org.kde.plasma.systemtray"
