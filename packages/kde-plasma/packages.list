@@ -75,3 +75,7 @@ ksystemstats
 
 # GTK & Portal Theme Synchronization
 kde-gtk-config
+
+# Default Applications (PDF, Image, Text, Media, Archive)
+okular
+vlc
