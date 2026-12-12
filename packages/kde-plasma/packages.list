@@ -68,3 +68,7 @@ papirus-icon-theme
 # Plymouth Boot Splash
 plymouth
 plymouth-label
+
+# Desktop Widgets & System Monitoring
+plasma-widgets-addons
+ksystemstats
