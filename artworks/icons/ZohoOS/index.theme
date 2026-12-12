@@ -1,0 +1,21 @@
+[Icon Theme]
+Name=ZohoOS
+Comment=Official ZohoOS Desktop Icon Theme (Dark-optimized, built on Papirus-Dark & Breeze-Dark)
+Inherits=Papirus-Dark,breeze-dark,hicolor
+Example=folder
+
+Directories=apps/scalable,places/scalable
+
+[apps/scalable]
+Context=Applications
+Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable
+
+[places/scalable]
+Context=Places
+Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable

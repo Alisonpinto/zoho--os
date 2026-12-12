@@ -165,9 +165,17 @@ background=/usr/share/wallpapers/Zoho-Dark-ColorLogo/contents/images/1920x1080.p
 type=image
 SDDMTHEME
 
+mkdir -p "${ROOTFS}/usr/share/icons/ZohoOS"
+cp -r "${WORKSPACE}/artworks/icons/ZohoOS/"* "${ROOTFS}/usr/share/icons/ZohoOS/"
+chmod -R a+rX "${ROOTFS}/usr/share/icons/ZohoOS"
+chroot "${ROOTFS}" gtk-update-icon-cache -f /usr/share/icons/ZohoOS 2>/dev/null || true
+
 cat << 'KDEGLOBALS' > "${ROOTFS}/etc/xdg/kdeglobals"
 [KDE]
 LookAndFeelPackage=org.kde.breezedark.desktop
+
+[Icons]
+Theme=ZohoOS
 KDEGLOBALS
 
 echo "==> [8/8] Updating initramfs & cleaning temporary chroot files..."
