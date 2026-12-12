@@ -3,18 +3,99 @@ var plasma = getApiVersion(1);
 var layout = {
     "desktops": [
         {
-            "applets": [],
+            "applets": [
+                {
+                    "config": {
+                        "/": {
+                            "backgroundHints": "StandardBackground",
+                            "immutability": "1"
+                        },
+                        "/Appearance": {
+                            "autoFontAndSize": "false",
+                            "boldText": "true",
+                            "customDateFormat": "dddd, MMMM d",
+                            "dateDisplayFormat": "BelowTime",
+                            "dateFormat": "custom",
+                            "fontFamily": "Inter",
+                            "fontSize": "26",
+                            "fontWeight": "700",
+                            "showSeconds": "Never",
+                            "showWeekNumbers": "false",
+                            "use24hFormat": "0"
+                        }
+                    },
+                    "geometry.height": 120,
+                    "geometry.width": 300,
+                    "geometry.x": 1580,
+                    "geometry.y": 40,
+                    "plugin": "org.kde.plasma.digitalclock",
+                    "title": "Clock & Calendar"
+                },
+                {
+                    "config": {
+                        "/": {
+                            "backgroundHints": "StandardBackground",
+                            "immutability": "1"
+                        },
+                        "/Appearance": {
+                            "chartFace": "org.kde.ksysguard.linechart",
+                            "title": "CPU & Memory",
+                            "updateRateLimit": "1000"
+                        },
+                        "/SensorColors": {
+                            "cpu/all/usage": "0,103,255",
+                            "memory/physical/usedPercent": "0,168,89"
+                        },
+                        "/Sensors": {
+                            "highPrioritySensorIds": "[\"cpu/all/usage\",\"memory/physical/usedPercent\"]",
+                            "lowPrioritySensorIds": "[\"memory/physical/used\",\"memory/physical/total\"]"
+                        }
+                    },
+                    "geometry.height": 150,
+                    "geometry.width": 300,
+                    "geometry.x": 1580,
+                    "geometry.y": 176,
+                    "plugin": "org.kde.plasma.systemmonitor",
+                    "title": "System Monitor"
+                },
+                {
+                    "config": {
+                        "/": {
+                            "backgroundHints": "StandardBackground",
+                            "immutability": "1"
+                        },
+                        "/Appearance": {
+                            "showPressure": "false",
+                            "showTemperatureInCompactMode": "true",
+                            "showVisibility": "false",
+                            "showWind": "true"
+                        },
+                        "/Units": {
+                            "pressureUnit": "5007",
+                            "speedUnit": "9001",
+                            "temperatureUnit": "6001",
+                            "visibilityUnit": "2007"
+                        }
+                    },
+                    "geometry.height": 130,
+                    "geometry.width": 300,
+                    "geometry.x": 1580,
+                    "geometry.y": 342,
+                    "plugin": "org.kde.plasma.weather",
+                    "title": "Weather"
+                }
+            ],
             "config": {
                 "/": {
-                    "ItemGeometriesHorizontal": "",
+                    "ItemGeometriesHorizontal": "Applet-1:1580,40,300,120,0;Applet-2:1580,176,300,150,0;Applet-3:1580,342,300,130,0;",
                     "formfactor": "0",
                     "immutability": "1",
                     "lastScreen": "0",
                     "wallpaperplugin": "org.kde.image"
                 },
                 "/Wallpaper/org.kde.image/General": {
-                    "Image": "file:///usr/share/wallpapers/Zoho-Dark-ColorLogo/contents/images/1920x1080.png",
-                    "FillMode": "2"
+                    "FillMode": "2",
+                    "Image": "file:///usr/share/wallpapers/Zoho-Dark-ColorLogo/contents/images/1920x1080.png"
                 }
             },
             "wallpaperPlugin": "org.kde.image"
@@ -81,9 +162,9 @@ var layout = {
                         },
                         "/Appearance": {
                             "autoFontAndSize": "true",
+                            "customDateFormat": "ddd, MMM d",
                             "dateDisplayFormat": "BesideTime",
                             "dateFormat": "custom",
-                            "customDateFormat": "ddd, MMM d",
                             "showSeconds": "Never",
                             "showWeekNumbers": "false",
                             "use24hFormat": "0"
