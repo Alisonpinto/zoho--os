@@ -27,6 +27,11 @@ case "${APP_ID}" in
             [[ -x "${bin}" ]] && exec "${bin}" "${@:4}"
         done
         ;;
+    zoho-workdrive)
+        for bin in /usr/bin/zoho-workdrive-truesync /usr/bin/zoho-workdrive /opt/ZohoWorkDriveTrueSync/ZohoWorkDriveTrueSync /opt/ZohoWorkDrive/ZohoWorkDrive; do
+            [[ -x "${bin}" ]] && exec "${bin}" "${@:4}"
+        done
+        ;;
     zoho-meeting)
         for bin in /usr/bin/zohomeeting /opt/ZohoMeeting/ZohoMeeting /opt/ZohoMeeting/ZohoMeeting.AppImage; do
             [[ -x "${bin}" ]] && exec "${bin}" "${@:4}"

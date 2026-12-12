@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Zoho WorkDrive TrueSync
+Comment=Sync Zoho WorkDrive cloud files with your local Zoho WorkDrive folder
+Exec=/usr/local/bin/zoho-workdrive-sync --autostart
+Icon=zoho-workdrive
+Terminal=false
+Categories=Network;FileTransfer;
+X-GNOME-Autostart-enabled=true
+X-KDE-autostart-after=panel
