@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_ID="${1:-}"
+WEB_URL="${2:-}"
+WM_CLASS="${3:-ZohoWorkplace}"
+
+if [[ -z "${APP_ID}" || -z "${WEB_URL}" ]]; then
+    echo "Usage: zoho-app-launcher <app-id> <web-url> [wm-class]"
+    exit 1
+fi
+
+# Prefer native Linux desktop binary if installed on the system
+case "${APP_ID}" in
+    zoho-mail)
+        for bin in /usr/bin/zoho-mail-desktop /opt/ZohoMail/zoho-mail-desktop; do
+            [[ -x "${bin}" ]] && exec "${bin}" "${@:4}"
+        done
+        ;;
+    zoho-cliq)
+        for bin in /usr/bin/cliq /opt/ZohoCliq/cliq; do
+            [[ -x "${bin}" ]] && exec "${bin}" "${@:4}"
+        done
+        ;;
+    zoho-notebook)
+        for bin in /usr/bin/zoho-notebook /opt/ZohoNotebook/ZohoNotebook /opt/ZohoNotebook/Notebook.AppImage; do
+            [[ -x "${bin}" ]] && exec "${bin}" "${@:4}"
+        done
+        ;;
+    zoho-meeting)
+        for bin in /usr/bin/zohomeeting /opt/ZohoMeeting/ZohoMeeting /opt/ZohoMeeting/ZohoMeeting.AppImage; do
+            [[ -x "${bin}" ]] && exec "${bin}" "${@:4}"
+        done
+        ;;
+esac
+
+# Fallback / primary launch via Zoho Ulaa Browser in dedicated PWA app window mode
+ULAA_BIN="$(command -v ulaa-browser || command -v ulaa || echo "/usr/bin/ulaa-browser")"
+PROFILE_DIR="${HOME}/.local/share/zoho-os/webapps/${APP_ID}"
+mkdir -p "${PROFILE_DIR}"
+
+exec "${ULAA_BIN}" \
+    --app="${WEB_URL}" \
+    --class="${WM_CLASS}" \
+    --user-data-dir="${PROFILE_DIR}" \
+    "${@:4}"
