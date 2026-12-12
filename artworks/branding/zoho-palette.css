@@ -1,0 +1,34 @@
+:root {
+  /* Brand Colors */
+  --zoho-crimson: #E42527;
+  --zoho-blue: #0067FF;
+  --zoho-blue-hover: #1A78FF;
+  --zoho-green: #00A859;
+  --zoho-amber: #F5A623;
+
+  /* Dark Theme (Default) */
+  --zoho-bg-base: #0D0F12;
+  --zoho-surface-1: #15181E;
+  --zoho-surface-2: #1E222B;
+  --zoho-surface-3: #282D38;
+  --zoho-border: #2F3542;
+  --zoho-text-primary: #F3F5F8;
+  --zoho-text-secondary: #9AA3B2;
+
+  /* Typography & Radii */
+  --zoho-font-sans: 'Inter', 'Noto Sans', sans-serif;
+  --zoho-font-mono: 'JetBrains Mono', 'Noto Sans Mono', monospace;
+  --zoho-radius-sm: 4px;
+  --zoho-radius-md: 8px;
+  --zoho-radius-lg: 12px;
+}
+
+[data-theme="light"] {
+  --zoho-bg-base: #F5F7FA;
+  --zoho-surface-1: #FFFFFF;
+  --zoho-surface-2: #EBEEF3;
+  --zoho-surface-3: #E1E6EE;
+  --zoho-border: #DCE1E9;
+  --zoho-text-primary: #11141A;
+  --zoho-text-secondary: #5A6475;
+}
