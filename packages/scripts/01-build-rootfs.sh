@@ -124,7 +124,9 @@ chmod +x "${ROOTFS}/home/zoho/Desktop/install-zoho-os.desktop"
 chroot "${ROOTFS}" chown -R zoho:zoho /home/zoho/Desktop
 
 mkdir -p "${ROOTFS}/usr/share/wallpapers"
-cp -r "${WORKSPACE}/artworks/wallpapers/"* "${ROOTFS}/usr/share/wallpapers/"
+cp -r "${WORKSPACE}/artworks/wallpapers/Zoho-"* "${ROOTFS}/usr/share/wallpapers/"
+mkdir -p "${ROOTFS}/usr/share/doc/zoho-os"
+cp "${WORKSPACE}/artworks/wallpapers/LICENSING.md" "${ROOTFS}/usr/share/doc/zoho-os/WALLPAPER-LICENSING.md"
 chmod -R a+rX "${ROOTFS}/usr/share/wallpapers/Zoho-"*
 
 # Override default wallpaper in Breeze Look-and-Feel & Plasma Desktop shell layout
