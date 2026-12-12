@@ -140,6 +140,12 @@ cp "${WORKSPACE}/packages/configurations/plasma/zoho-panel-layout.js" "${LAYOUT_
 cp "${WORKSPACE}/packages/configurations/plasma/plasmashellrc" "${ROOTFS}/etc/xdg/plasmashellrc"
 cp "${WORKSPACE}/packages/configurations/plasma/plasmanotifyrc" "${ROOTFS}/etc/xdg/plasmanotifyrc"
 
+# Install ZohoOS global keyboard shortcuts, virtual desktops & shortcut guide
+cp "${WORKSPACE}/packages/configurations/shortcuts/kwinrc" "${ROOTFS}/etc/xdg/kwinrc"
+cp "${WORKSPACE}/packages/configurations/shortcuts/kglobalshortcutsrc" "${ROOTFS}/etc/xdg/kglobalshortcutsrc"
+mkdir -p "${ROOTFS}/usr/share/doc/zoho-os"
+cp "${WORKSPACE}/artworks/branding/KEYBOARD-SHORTCUTS.md" "${ROOTFS}/usr/share/doc/zoho-os/KEYBOARD-SHORTCUTS.md"
+
 # Install ZohoOS Application Launcher icon, Kickoff favorites & Zoho Suite menu category
 mkdir -p "${ROOTFS}/usr/share/icons/hicolor/256x256/apps"
 cp "${WORKSPACE}/artworks/icons/zoho-start.png" "${ROOTFS}/usr/share/icons/hicolor/256x256/apps/zoho-start.png"

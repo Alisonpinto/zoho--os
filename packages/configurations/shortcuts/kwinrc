@@ -1,0 +1,18 @@
+[Desktops]
+Id_1=zoho-desktop-1
+Id_2=zoho-desktop-2
+Id_3=zoho-desktop-3
+Id_4=zoho-desktop-4
+Name_1=Work
+Name_2=Zoho Suite
+Name_3=Dev
+Name_4=Media
+Number=4
+Rows=1
+
+[ModifierOnlyShortcuts]
+Meta=org.kde.plasmashell,/PlasmaShell,org.kde.PlasmaShell,activateLauncherMenu
+
+[org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze
