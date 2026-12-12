@@ -159,7 +159,11 @@ cp "${WORKSPACE}/artworks/branding/KEYBOARD-SHORTCUTS.md" "${ROOTFS}/usr/share/d
 
 # Install ZohoOS Application Launcher icon, Kickoff favorites & Zoho Suite menu category
 mkdir -p "${ROOTFS}/usr/share/icons/hicolor/256x256/apps"
-cp "${WORKSPACE}/artworks/icons/zoho-start.png" "${ROOTFS}/usr/share/icons/hicolor/256x256/apps/zoho-start.png"
+cp "${WORKSPACE}/artworks/icons/AppLauncher.png" "${ROOTFS}/usr/share/icons/hicolor/256x256/apps/zoho-start.png"
+mkdir -p "${ROOTFS}/usr/share/icons/hicolor/256x256/places" "${ROOTFS}/usr/share/pixmaps"
+cp "${WORKSPACE}/artworks/icons/AppLauncher.png" "${ROOTFS}/usr/share/pixmaps/zoho-start.png"
+cp "${WORKSPACE}/artworks/icons/AppLauncher.png" "${ROOTFS}/usr/share/icons/hicolor/256x256/places/start-here-kde.png"
+cp "${WORKSPACE}/artworks/icons/AppLauncher.png" "${ROOTFS}/usr/share/icons/hicolor/256x256/places/start-here-kde-symbolic.png"
 mkdir -p "${ROOTFS}/usr/share/desktop-directories" "${ROOTFS}/etc/xdg/menus/applications-merged"
 cp "${WORKSPACE}/packages/configurations/launcher/zoho-suite.directory" "${ROOTFS}/usr/share/desktop-directories/zoho-suite.directory"
 cp "${WORKSPACE}/packages/configurations/launcher/zoho-suite.menu" "${ROOTFS}/etc/xdg/menus/applications-merged/zoho-suite.menu"
