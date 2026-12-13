@@ -1,14 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_DIR="/usr/share/applications"
-DIR_PATH="/usr/share/desktop-directories"
-MENU_PATH="/etc/xdg/menus/applications-merged"
+# Require an explicit target filesystem.
+if [[ $# -ne 1 ]]; then
+    echo "Usage: $0 <target-rootfs>" >&2
+    exit 1
+fi
+
+TARGET_ROOT="$(realpath -e -- "$1")"
+
+if [[ ! -d "${TARGET_ROOT}" || "${TARGET_ROOT}" == "/" ]]; then
+    echo "ERROR: Invalid or unsafe target rootfs." >&2
+    exit 1
+fi
+
+APP_DIR="${TARGET_ROOT}/usr/share/applications"
+DIR_PATH="${TARGET_ROOT}/usr/share/desktop-directories"
+MENU_PATH="${TARGET_ROOT}/etc/xdg/menus/applications-merged"
+BIN_DIR="${TARGET_ROOT}/usr/local/bin"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-mkdir -p "${APP_DIR}" "${DIR_PATH}" "${MENU_PATH}" /usr/local/bin
+mkdir -p "${APP_DIR}" "${DIR_PATH}" "${MENU_PATH}" "${BIN_DIR}"
 
-install -m 0755 "${SCRIPT_DIR}/zoho-app-launcher" /usr/local/bin/zoho-app-launcher
+install -m 0755 "${SCRIPT_DIR}/zoho-app-launcher" "${BIN_DIR}/zoho-app-launcher"
 install -m 0644 "${SCRIPT_DIR}/zoho-workplace.directory" "${DIR_PATH}/zoho-workplace.directory"
 install -m 0644 "${SCRIPT_DIR}/zoho-workplace.menu" "${MENU_PATH}/zoho-workplace.menu"
 

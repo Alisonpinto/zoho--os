@@ -187,9 +187,14 @@ cp "${WORKSPACE}/packages/configurations/plasma/set-default-wallpaper.js" \
    "${ROOTFS}/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/01-zoho-default-wallpaper.js"
 
 echo "==> [7b/8] Installing Zoho Suite Launchers, SDDM Wallpaper & Dark Theme Defaults..."
-bash "${WORKSPACE}/packages/configurations/zoho-apps/create-zoho-apps.sh"
-cp -r /usr/share/applications/zoho-*.desktop "${ROOTFS}/usr/share/applications/" 2>/dev/null || true
-rm -f /usr/share/applications/zoho-*.desktop
+# Install all Zoho application components directly into target rootfs.
+bash "${WORKSPACE}/packages/configurations/zoho-apps/create-zoho-apps.sh" "${ROOTFS}"
+
+# Fail the build if the required launcher is missing.
+if [[ ! -x "${ROOTFS}/usr/local/bin/zoho-app-launcher" ]]; then
+    echo "ERROR: Zoho application launcher missing from rootfs." >&2
+    exit 1
+fi
 
 cp "${WORKSPACE}/packages/configurations/branding/kcm-about-distrorc" "${ROOTFS}/etc/xdg/kcm-about-distrorc"
 
